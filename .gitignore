@@ -1,0 +1,28 @@
+# Environment variables (NEVER upload this!) 
+.env 
+.env.local 
+.env.*.local 
+  
+# npm dependencies 
+node_modules/ 
+npm-debug.log 
+npm-error.log 
+yarn-error.log 
+  
+# macOS 
+.DS_Store 
+.AppleDouble 
+.LSOverride 
+  
+# Windows 
+Thumbs.db 
+  
+# IDE 
+.vscode/ 
+.idea/ 
+*.swp 
+*.swo 
+  
+# OS temp files 
+*~ 
+.tmp/ 

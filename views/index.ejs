@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>OpenWeather Search</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>Weather Search</h1>
+      <p style="margin: 0 0 12px; color: rgba(255,255,255,0.72);">
+        Enter a city and choose your preferences to get real-time weather or a 5-day forecast.
+      </p>
+
+      <div class="badge-row">
+        <span class="badge">OpenWeather API</span>
+        <span class="badge">Server-side axios</span>
+        <span class="badge">Express + EJS</span>
+      </div>
+
+      <form action="/search" method="GET" class="form">
+        <label>
+          City (required)
+          <input
+            type="text"
+            name="city"
+            placeholder="New York, London, Tokyo..."
+            required
+          />
+        </label>
+
+        <div class="row">
+          <label>
+            Units
+            <select name="units">
+              <option value="imperial">F (Fahrenheit)</option>
+              <option value="metric">C (Celsius)</option>
+            </select>
+          </label>
+
+          <label>
+            Language
+            <select name="lang">
+              <option value="en">En</option>
+              <option value="es">Sp</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Type
+          <select name="type">
+            <option value="today">Today only</option>
+            <option value="5day">5 day forecast</option>
+          </select>
+        </label>
+
+        <button type="submit">Get Weather</button>
+      </form>
+
+      <hr />
+
+      <p style="margin: 0; color: rgba(255,255,255,0.72); font-size: 13px;">
+        Tip: Try <strong>New York</strong>, <strong>Miami</strong>, <strong>Madrid</strong>, or <strong>San Francisco</strong>.
+      </p>
+    </div>
+  </body>
+</html>

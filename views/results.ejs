@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather Results</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="card">
+      <h1>Weather Results</h1>
+
+      <!-- Badge row: show current filters -->
+      <div class="badge-row">
+        <span class="badge">Units: <%= (query.units === "metric") ? "C" : "F" %></span>
+        <span class="badge">Lang: <%= (query.lang === "es") ? "Sp" : "En" %></span>
+        <span class="badge">Type: <%= (type === "5day") ? "5-Day" : "Today" %></span>
+      </div>
+
+      <!-- Keep the form visible on results page (like the example UI) -->
+      <form action="/search" method="GET" class="form">
+        <label>
+          City (required)
+          <input type="text" name="city" value="<%= query.city || '' %>" required />
+        </label>
+
+        <div class="row">
+          <label>
+            Units
+            <select name="units">
+              <option value="imperial" <%= query.units === "imperial" ? "selected" : "" %>>
+                F (Fahrenheit)
+              </option>
+              <option value="metric" <%= query.units === "metric" ? "selected" : "" %>>
+                C (Celsius)
+              </option>
+            </select>
+          </label>
+
+          <label>
+            Language
+            <select name="lang">
+              <option value="en" <%= query.lang === "en" ? "selected" : "" %>>En</option>
+              <option value="es" <%= query.lang === "es" ? "selected" : "" %>>Sp</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Type
+          <select name="type">
+            <option value="today" <%= type === "today" ? "selected" : "" %>>Today only</option>
+            <option value="5day" <%= type === "5day" ? "selected" : "" %>>5 day forecast</option>
+          </select>
+        </label>
+
+        <button type="submit">Search</button>
+      </form>
+
+      <hr />
+
+      <% if (errorMessage) { %>
+        <div class="error"><%= errorMessage %></div>
+      <% } %>
+
+      <!-- TODAY VIEW -->
+      <% if (!errorMessage && type === "today" && todayWeather) { %>
+        <h2><%= todayWeather.city %></h2>
+
+        <div class="weather-row">
+          <% if (todayWeather.iconUrl) { %>
+            <img src="<%= todayWeather.iconUrl %>" alt="weather icon" />
+          <% } %>
+
+          <div>
+            <p class="big-temp"><%= todayWeather.temp %>°<%= todayWeather.tempUnit %></p>
+            <p class="muted"><%= todayWeather.condition %></p>
+          </div>
+        </div>
+
+        <div class="kv">
+          <div class="item">
+            <div class="label">Humidity</div>
+            <div class="value"><%= todayWeather.humidity %>%</div>
+          </div>
+
+          <div class="item">
+            <div class="label">Wind</div>
+            <div class="value"><%= todayWeather.windSpeed %> <%= todayWeather.windUnit %></div>
+          </div>
+        </div>
+      <% } %>
+
+      <!-- 5-DAY VIEW -->
+      <% if (!errorMessage && type === "5day" && forecastItems && forecastItems.length > 0) { %>
+        <h2><%= cityName %> · 5 Day Forecast</h2>
+
+        <div class="forecast-grid">
+          <% forecastItems.forEach(item => { %>
+            <div class="forecast-card">
+              <div class="forecast-top">
+                <span class="date"><%= item.when %></span>
+                <span class="badge"><%= item.temp %>°<%= item.tempUnit %></span>
+              </div>
+
+              <div class="weather-row" style="margin: 0 0 10px;">
+                <% if (item.iconUrl) { %>
+                  <img src="<%= item.iconUrl %>" alt="weather icon" />
+                <% } %>
+
+                <div>
+                  <p class="big-temp" style="font-size: 26px; margin: 0;">
+                    <%= item.temp %>°<%= item.tempUnit %>
+                  </p>
+                  <p class="muted"><%= item.condition %></p>
+                </div>
+              </div>
+
+              <div class="kv">
+                <div class="item">
+                  <div class="label">Humidity</div>
+                  <div class="value"><%= item.humidity %>%</div>
+                </div>
+
+                <div class="item">
+                  <div class="label">Wind</div>
+                  <div class="value"><%= item.windSpeed %> <%= item.windUnit %></div>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <p style="margin-top: 18px;">
+        <a href="/">Back to Home</a>
+      </p>
+    </div>
+  </body>
+</html>

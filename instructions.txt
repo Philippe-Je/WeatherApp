@@ -1,0 +1,105 @@
+Final Examination
+Tue 7:30 - 9:50 AM
+Dec 16th, 2025
+Whiteman Hall 208
+Prof. Nikola Baci
+Farmingdale State College
+Dept. of Computer Systems
+
+
+Full-Stack OpenWeather Search Application
+=========================================
+
+Build a full-stack weather web application using ExpressJS, EJS/React, and the OpenWeather API. 
+Your goal is to create a website where users can enter a city name and optional details 
+and receive real time weather data. The server must run on port 3000.
+
+---------------------------------------------------------------------
+1. HOMEPAGE
+---------------------------------------------------------------------
+Your landing page should include:
+
+- A search bar for:
+    	• City (required)
+- Optional filters such as:
+    	• Units: F / C
+    	• Language: En / Sp 
+    	• Type of forecast: today only / 5 day forecast
+
+- A submit button that sends user input to the server.
+- The request should go to /search (GET or POST).
+- Below is an example of the UI
+
+#-------------------------------------------------#
+|					          |
+|	#---------------------------------#       |
+|	|        Search: City Name        |       |
+|	#---------------------------------#       |
+|					          |
+|       Units: C / F	      Lang: En / Sp       |
+|               Type: 1-Day / 5-Days              |
+|		       SUBMIT		          |
+|						  |
+| 						  |
+#-------------------------------------------------#
+
+---------------------------------------------------------------------
+2. WEATHER RESULTS DISPLAY
+---------------------------------------------------------------------
+After the search:
+You must display:
+- City name
+- Temperature (in Celsius or Fahrenheit)
+- Weather condition (e.g., sunny, cloudy, rainy) with an icon. 
+	• The icon is part of the API Documentation.
+- Additional details like humidity and wind speed.
+- Below is an example of the UI
+
+#-------------------------------------------------#
+|					          |
+|	#---------------------------------#       |
+|	|        Search: City Name        |       |
+|	#---------------------------------#       |
+|					          |
+|       Units: C / F	      Lang: En / Sp       |
+|               Type: 1-Day / 5-Days              |
+|		       SUBMIT		          |
+|					          |
+|	###	###	###	###	###       |
+|	###	###	###	###	###       |
+|	###	###	###	###	###       |
+|	###	###	###	###	###       |
+|	###	###	###	###	###       |
+|					          |
+#-------------------------------------------------#
+
+---------------------------------------------------------------------
+3. OPENWEATHER API INTEGRATION
+---------------------------------------------------------------------
+- Use the OpenWeather API to fetch real-time weather data.
+	- For todays weather API Doc: https://openweathermap.org/current
+	- For 5 days weather API Doc: https://openweathermap.org/forecast5
+- Handle API errors (e.g., invalid city names) gracefully and display appropriate error messages to the user.
+
+---------------------------------------------------------------------
+4. DYNAMIC RENDERING USING EJS
+---------------------------------------------------------------------
+- Use EJS/React templates to dynamically render the weather data on the webpage.
+
+---------------------------------------------------------------------
+5. SERVER REQUIREMENTS
+---------------------------------------------------------------------
+- Must run on port 3000
+- Must use ExpressJS
+- Must handle:
+    • GET /
+    • GET /search
+- Use environment variables for:
+    • OPENWEATHER API key
+
+
+---------------------------------------------------------------------
+END OF FILE
+---------------------------------------------------------------------
+
+
