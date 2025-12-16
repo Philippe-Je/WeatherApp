@@ -1,12 +1,3 @@
-Final Examination
-Tue 7:30 - 9:50 AM
-Dec 16th, 2025
-Whiteman Hall 208
-Prof. Nikola Baci
-Farmingdale State College
-Dept. of Computer Systems
-
-
 Full-Stack OpenWeather Search Application
 =========================================
 
